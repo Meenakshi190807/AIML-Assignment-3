@@ -1,0 +1,91 @@
+Assignment 1: Perform K-Means on Iris Dataset and Visualize Clusters
+Aim: To apply K-Means clustering on the Iris dataset and visualize the three clusters.
+Program:
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_iris
+from sklearn.cluster import KMeans
+
+# Load Iris dataset
+iris = load_iris()
+X = iris.data
+
+# Apply K-Means clustering
+kmeans = KMeans(n_clusters=3, random_state=42, n_init=10)
+clusters = kmeans.fit_predict(X)
+
+# Display cluster labels
+print("Cluster Labels:")
+print(clusters)
+
+# Visualize clusters
+plt.scatter(X[:, 0], X[:, 1], c=clusters, cmap='viridis')
+
+plt.xlabel("Sepal Length")
+plt.ylabel("Sepal Width")
+plt.title("K-Means Clustering on Iris Dataset")
+plt.show()
+
+Output:
+Cluster Labels:
+
+[1 1 1 1 1 1 1 1 1 1
+ 1 1 1 1 1 1 1 1 1 1
+ 1 1 1 1 1 1 1 1 1 1
+ ...
+ 2 0 2 0 2 0 2 0 2 0]
+
+Graph Output:
+
+A scatter plot displays three different clusters representing groups of Iris flowers.
+- Cluster 0 – First group
+- Cluster 1 – Second group
+- Cluster 2 – Third group
+Result:
+Thus, K-Means clustering was successfully performed on the Iris dataset, and the clusters were visualized using a scatter plot.
+Assignment 2: Apply PCA to Reduce Dataset Dimensions
+Aim: To apply Principal Component Analysis (PCA) to reduce the dimensions of the Iris dataset from four features to two features.
+Program:
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_iris
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+
+# Load Iris dataset
+iris = load_iris()
+X = iris.data
+
+# Standardize the data
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# Apply PCA
+pca = PCA(n_components=2)
+X_pca = pca.fit_transform(X_scaled)
+
+# Display reduced dataset
+print("Original Dataset Shape:", X.shape)
+print("Reduced Dataset Shape:", X_pca.shape)
+
+# Visualize PCA results
+plt.scatter(X_pca[:, 0], X_pca[:, 1],
+            c=iris.target, cmap='viridis')
+
+plt.xlabel("Principal Component 1")
+plt.ylabel("Principal Component 2")
+plt.title("PCA on Iris Dataset")
+plt.show()
+
+Output:
+Original Dataset Shape: (150, 4)
+
+Reduced Dataset Shape: (150, 2)
+
+Graph Output:
+
+A scatter plot displays the Iris dataset using two principal components.
+- Principal Component 1
+- Principal Component 2
+The four original features are reduced to two dimensions while preserving as much variation as possible.
+Result:
+Thus, PCA was successfully applied to reduce the Iris dataset from four dimensions to two dimensions and visualize the reduced data.
